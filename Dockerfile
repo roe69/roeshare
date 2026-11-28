@@ -3,8 +3,9 @@
 #
 # Pinned to an exact version (not the floating "1-alpine" tag) plus its digest,
 # resolved via `docker buildx imagetools inspect oven/bun:1-alpine` on
-# 2026-07-12 (bun 1.3.14). Bump both together when intentionally upgrading.
-FROM oven/bun:1.3.14-alpine@sha256:5acc90a93e91ff07bf72aa90a7c9f0fa189765aec90b47bdbf2152d2196383c0
+# 2026-11-28 (bun 1.4.5, fixes GHSA-p268-p2w7-qr8x, GHSA-cf8x-9m69-3gg3,
+# GHSA-663w-cv8g-jj2p, GHSA-26q8-h657-pf84). Bump both together when upgrading.
+FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b
 
 WORKDIR /app
 ENV NODE_ENV=production \
