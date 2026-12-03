@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Source of favicon.ico and the favicon PNGs: the upload mark in the theme colours
+       (tokens.css: bg-elevated, primary, text). -->
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="#18181d"/>
+  <path d="M16 37v8a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-8" stroke="#ff6b35" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M32 39V16M22.5 25.5L32 16l9.5 9.5" stroke="#ededf0" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
