@@ -1,4 +1,4 @@
-# RoeShare
+# RoeShare: self-hosted file sharing with end-to-end encryption
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Publish](https://github.com/roe69/roeshare/actions/workflows/publish.yml/badge.svg)](https://github.com/roe69/roeshare/actions/workflows/publish.yml)
@@ -11,6 +11,14 @@
 Self-hosted file sharing: drag files in, get an opaque share link, and
 control who can fetch it and for how long. A single small container (Bun +
 SQLite, zero npm dependencies).
+
+Website: **[roe69.github.io/roeshare](https://roe69.github.io/roeshare/)**.
+Guides: [self-hosted WeTransfer alternative](https://roe69.github.io/roeshare/wetransfer-alternative/),
+[Pingvin Share alternative](https://roe69.github.io/roeshare/pingvin-share-alternative/),
+[how the end-to-end encryption works](https://roe69.github.io/roeshare/encrypted-file-sharing/),
+[screenshot and image host with Discord embeds](https://roe69.github.io/roeshare/screenshot-host/).
+The site is the static pages in `docs/`, served by GitHub Pages; a new page
+goes in `docs/sitemap.xml` and every page's menu.
 
 ![RoeShare upload page](docs/screenshot.png)
 

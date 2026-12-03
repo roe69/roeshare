@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoeShare: self-hosted file sharing with end-to-end encryption</title>
+<meta name="description" content="RoeShare is a free, open source, self-hosted file sharing server. Drag files in, get a link. End-to-end encryption, resumable uploads, passwords, expiry and one-time links, in one small Docker container.">
+<link rel="canonical" href="https://roe69.github.io/roeshare/">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoeShare">
+<meta property="og:title" content="RoeShare: self-hosted file sharing with end-to-end encryption">
+<meta property="og:description" content="Drag files in, get a link. End-to-end encryption, resumable uploads, passwords, expiry and one-time links, in one small Docker container.">
+<meta property="og:url" content="https://roe69.github.io/roeshare/">
+<meta property="og:image" content="https://roe69.github.io/roeshare/upload-page.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "RoeShare",
+  "description": "Free, open source, self-hosted file sharing server with end-to-end encryption, resumable uploads, per-share passwords, expiry and one-time links. Runs as one Docker container.",
+  "applicationCategory": "WebApplication",
+  "applicationSubCategory": "Self-hosted file sharing",
+  "operatingSystem": "Linux, Docker",
+  "url": "https://roe69.github.io/roeshare/",
+  "downloadUrl": "https://hub.docker.com/r/roe69/roeshare",
+  "image": "https://roe69.github.io/roeshare/upload-page.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "sameAs": "https://github.com/roe69/roeshare"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is RoeShare?",
+      "acceptedAnswer": { "@type": "Answer", "text": "RoeShare is a free, open source file sharing server you host yourself. You drag files in, choose options such as a password or an expiry, and get a link to send. It runs as one small Docker container with a SQLite database." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install RoeShare?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Run the roe69/roeshare Docker image with an ADMIN_PASSWORD and a SECRET, map port 3300 and a data volume, then open it in a browser. The image supports amd64 and arm64, so it also runs on a Raspberry Pi." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is RoeShare end-to-end encrypted?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, by default. Files are encrypted in your browser before upload and the key stays in the part of the link after the # sign, which is never sent to the server. The server only stores data it cannot read." }
+    },
+    {
+      "@type": "Question",
+      "name": "How large can files be?",
+      "acceptedAnswer": { "@type": "Answer", "text": "You set the limits yourself. The defaults are 5 GiB per file and 10 GiB per share. Uploads are chunked and resume after a dropped connection." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+	<div class="wrap">
+		<a class="brand" href="./"><img src="icon.svg" alt="" width="30" height="30">RoeShare</a>
+		<nav>
+			<a href="wetransfer-alternative/">WeTransfer alternative</a>
+			<a href="pingvin-share-alternative/">Pingvin Share alternative</a>
+			<a href="encrypted-file-sharing/">Encrypted sharing</a>
+			<a href="screenshot-host/">Screenshot host</a>
+			<a href="https://github.com/roe69/roeshare">GitHub</a>
+		</nav>
+	</div>
+</header>
+
+<main class="wrap">
+	<h1>Self-hosted file sharing with end-to-end encryption</h1>
+	<p class="lead">RoeShare is a file sharing server you run yourself. Drag files in, pick a
+	password or an expiry if you want one, and get a link to send. One small Docker container,
+	free and open source.</p>
+
+	<div class="downloads">
+		<a class="btn primary" href="#install">Install with Docker<small>One container, amd64 and arm64</small></a>
+		<a class="btn" href="https://github.com/roe69/roeshare">Source on GitHub<small>MIT license</small></a>
+		<a class="btn" href="https://hub.docker.com/r/roe69/roeshare">Docker Hub<small>roe69/roeshare</small></a>
+	</div>
+
+	<img class="shot" src="upload-page.png" width="1094" height="850" alt="RoeShare upload page: a drop zone for files and share options for title, custom link, expiry, download limit, end-to-end encryption and password">
+
+	<h2>What it does</h2>
+	<div class="cards">
+		<div class="card"><h3>End-to-end encrypted</h3><p>On by default. Files are encrypted in your browser and the server only stores data it cannot read.</p></div>
+		<div class="card"><h3>Large, resumable uploads</h3><p>Files go up in chunks and continue where they stopped after a dropped connection or a page reload.</p></div>
+		<div class="card"><h3>You control each link</h3><p>Password, expiry date, download limit, one-time links that delete after the first download, and custom link names.</p></div>
+		<div class="card"><h3>Preview in the browser</h3><p>Images, video, audio, PDFs and text open on the share page. A whole share downloads as one zip.</p></div>
+		<div class="card"><h3>Paste to share</h3><p>Paste text on the upload page to share it as a note with the same options as a file.</p></div>
+		<div class="card"><h3>Admin panel and API</h3><p>Manage shares, see usage, create API keys with limits, and protect the admin login with a TOTP code.</p></div>
+	</div>
+
+	<h2 id="install">Install with Docker</h2>
+	<p>Create a <code>docker-compose.yml</code>:</p>
+<pre><code>services:
+  roeshare:
+    image: roe69/roeshare:latest
+    container_name: roeshare
+    restart: unless-stopped
+    ports:
+      - "3300:3300"
+    environment:
+      ADMIN_PASSWORD: replace-with-a-real-password
+      SECRET: "" # generate with: openssl rand -hex 32
+      BASE_URL: http://localhost:3300
+    volumes:
+      - roeshare-data:/data
+
+volumes:
+  roeshare-data:</code></pre>
+	<p>Set <code>ADMIN_PASSWORD</code>, fill in <code>SECRET</code>, then run
+	<code>docker compose up -d</code> and open <code>http://localhost:3300</code>. The admin panel
+	is at <code>/admin</code>. Back up <code>SECRET</code>: files encrypted on the server cannot be
+	read without it.</p>
+	<p>Or as one command:</p>
+<pre><code>docker run -d --name roeshare -p 3300:3300 -v roeshare-data:/data \
+  -e ADMIN_PASSWORD=replace-me-with-a-real-one -e SECRET=$(openssl rand -hex 32) \
+  roe69/roeshare:latest</code></pre>
+	<p>To put it on the internet, run it behind your usual HTTPS reverse proxy (nginx, Caddy or a
+	tunnel) and set <code>BASE_URL</code> to the public address. Every setting and the proxy
+	examples are in the <a href="https://github.com/roe69/roeshare#configuration">README</a>.</p>
+
+	<h2>Why host it yourself</h2>
+	<ul>
+		<li><strong>Your files stay on your server.</strong> No third party stores them, scans them
+		or decides when they disappear.</li>
+		<li><strong>Your limits.</strong> File size, share size, total storage and default expiry are
+		settings, not a price plan.</li>
+		<li><strong>Small and simple.</strong> One container, one SQLite file, one data folder. No
+		external database, no extra services.</li>
+		<li><strong>Your name on it.</strong> Change the name, colours and icon with a few
+		settings.</li>
+	</ul>
+
+	<h2>More</h2>
+	<div class="cards">
+		<a class="card" href="wetransfer-alternative/"><h3>WeTransfer alternative</h3><p>Send large files from your own server instead of a hosted service.</p></a>
+		<a class="card" href="pingvin-share-alternative/"><h3>Pingvin Share alternative</h3><p>Pingvin Share is archived. How RoeShare compares and what it does not do.</p></a>
+		<a class="card" href="encrypted-file-sharing/"><h3>Encrypted file sharing</h3><p>How the end-to-end encryption works and what the server can see.</p></a>
+		<a class="card" href="screenshot-host/"><h3>Screenshot and image host</h3><p>Upload with one request from a script or screenshot tool, with Discord embeds.</p></a>
+	</div>
+
+	<h2>Questions</h2>
+	<h3>Is it free?</h3>
+	<p>Yes. RoeShare is free and open source under the MIT license.</p>
+	<h3>Does it run on a Raspberry Pi or an ARM server?</h3>
+	<p>Yes. The Docker image is built for amd64 and arm64.</p>
+	<h3>How large can files be?</h3>
+	<p>You set the limits. The defaults are 5 GiB per file and 10 GiB per share.</p>
+	<h3>Can anyone upload to my server?</h3>
+	<p>Only if you want that. Set an upload password and only people who have it can create
+	shares. Opening a share link never needs an account.</p>
+	<h3>Do I need a database server?</h3>
+	<p>No. RoeShare keeps everything in a SQLite file and a folder of uploads inside one data
+	volume.</p>
+</main>
+
+<footer class="site">
+	<div class="wrap">RoeShare is free and open source (MIT).
+	<a href="https://github.com/roe69/roeshare">Source on GitHub</a> |
+	<a href="https://hub.docker.com/r/roe69/roeshare">Docker Hub</a> |
+	<a href="https://github.com/roe69/roeshare/issues/new">Report a problem</a></div>
+</footer>
+</body>
+</html>

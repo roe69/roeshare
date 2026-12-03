@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pingvin Share alternative: maintained, self-hosted, encrypted | RoeShare</title>
+<meta name="description" content="Pingvin Share was archived in June 2025. RoeShare is a maintained, self-hosted file sharing alternative with end-to-end encryption, resumable uploads and one small Docker container. What it does and what it does not.">
+<link rel="canonical" href="https://roe69.github.io/roeshare/pingvin-share-alternative/">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RoeShare">
+<meta property="og:title" content="Pingvin Share alternative: maintained, self-hosted, encrypted">
+<meta property="og:description" content="Pingvin Share was archived in June 2025. How RoeShare compares, what it does and what it does not.">
+<meta property="og:url" content="https://roe69.github.io/roeshare/pingvin-share-alternative/">
+<meta property="og:image" content="https://roe69.github.io/roeshare/upload-page.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Pingvin Share still maintained?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The Pingvin Share repository was archived on June 29, 2025 and no longer gets updates. Its README points to a community fork, Pingvin Share X." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good alternative to Pingvin Share?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If you want the same app with the same features, use the Pingvin Share X fork. If you want a small, maintained file sharing server with end-to-end encryption and resumable uploads, RoeShare is a free, open source option that runs as one Docker container." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I move my Pingvin Share files to RoeShare?",
+      "acceptedAnswer": { "@type": "Answer", "text": "There is no import tool. Share links are short-lived by design, so the usual way is to run both side by side, create new shares in RoeShare and switch Pingvin Share off once its links have expired." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+	<div class="wrap">
+		<a class="brand" href="../"><img src="../icon.svg" alt="" width="30" height="30">RoeShare</a>
+		<nav>
+			<a href="../wetransfer-alternative/">WeTransfer alternative</a>
+			<a href="./" aria-current="page">Pingvin Share alternative</a>
+			<a href="../encrypted-file-sharing/">Encrypted sharing</a>
+			<a href="../screenshot-host/">Screenshot host</a>
+			<a href="https://github.com/roe69/roeshare">GitHub</a>
+		</nav>
+	</div>
+</header>
+
+<main class="wrap">
+	<h1>A Pingvin Share alternative that is still maintained</h1>
+	<p class="lead">Pingvin Share was archived on June 29, 2025 and gets no more updates. If you
+	are looking for what to run next, here is an honest look at RoeShare: what it does, and where
+	it is not a match.</p>
+
+	<div class="downloads">
+		<a class="btn primary" href="../#install">Install with Docker<small>One container</small></a>
+		<a class="btn" href="https://github.com/roe69/roeshare">Source on GitHub<small>MIT license</small></a>
+	</div>
+
+	<h2>Your options after Pingvin Share</h2>
+	<ul>
+		<li><strong>Pingvin Share X.</strong> A community fork of the same app, and the one the
+		archived README points to. Pick it if you want Pingvin Share as it was, with the same
+		features and data.</li>
+		<li><strong>RoeShare.</strong> A different, smaller app for the same job: upload, get a
+		link, control who can open it and for how long. Pick it if you want end-to-end encryption,
+		uploads that resume, and very little to run.</li>
+	</ul>
+
+	<h2>What RoeShare does</h2>
+	<div class="cards">
+		<div class="card"><h3>End-to-end encryption</h3><p>On by default. The key stays in the link and the server stores only data it cannot read.</p></div>
+		<div class="card"><h3>Resumable uploads</h3><p>Chunked uploads continue after a dropped connection or a reloaded page.</p></div>
+		<div class="card"><h3>Share controls</h3><p>Password, expiry, download limit, one-time links and custom link names.</p></div>
+		<div class="card"><h3>Previews</h3><p>Images, video and audio with seeking, PDFs and text open on the share page.</p></div>
+		<div class="card"><h3>Admin panel</h3><p>Browse and delete shares, usage numbers, settings editor, optional TOTP login.</p></div>
+		<div class="card"><h3>API keys</h3><p>Upload from scripts and tools with keys that have their own size and expiry limits.</p></div>
+	</div>
+
+	<h2>Running it</h2>
+	<div class="scroll">
+	<table>
+		<tr><th></th><th>RoeShare</th></tr>
+		<tr><td>Containers</td><td>One</td></tr>
+		<tr><td>Database</td><td>SQLite file in the data volume, nothing to set up</td></tr>
+		<tr><td>File storage</td><td>A folder in the data volume, encrypted at rest by default</td></tr>
+		<tr><td>Architectures</td><td>amd64 and arm64</td></tr>
+		<tr><td>Configuration</td><td>Environment variables, plus a settings page in the admin panel</td></tr>
+		<tr><td>License</td><td>MIT</td></tr>
+	</table>
+	</div>
+	<p><a href="../#install">Install instructions</a></p>
+
+	<h2>Where RoeShare is not a match</h2>
+	<p>RoeShare is built around links, not user accounts. It has:</p>
+	<ul>
+		<li>no user registration, and no LDAP or OIDC sign-in. One admin password runs the server,
+		and an optional upload password decides who may create shares.</li>
+		<li>no email sending. You copy the link and send it yourself.</li>
+		<li>no S3 or other remote storage. Files live on the server's disk.</li>
+		<li>no import from Pingvin Share.</li>
+	</ul>
+	<p>If you depend on any of those, the Pingvin Share X fork is the closer fit.</p>
+
+	<h2>Questions</h2>
+	<h3>Can I move my Pingvin Share files over?</h3>
+	<p>There is no import tool. Share links are short-lived by design, so the usual way is to run
+	both side by side, create new shares in RoeShare and switch Pingvin Share off once its links
+	have expired.</p>
+	<h3>Is RoeShare actively developed?</h3>
+	<p>Yes. See the <a href="https://github.com/roe69/roeshare/commits/main">commit history</a>.</p>
+	<h3>Does it cost anything?</h3>
+	<p>No. It is free and open source under the MIT license.</p>
+</main>
+
+<footer class="site">
+	<div class="wrap">RoeShare is free and open source (MIT). Pingvin Share and Pingvin Share X
+	are projects of their own authors and are not connected to RoeShare.
+	<a href="https://github.com/roe69/roeshare">Source on GitHub</a> |
+	<a href="https://hub.docker.com/r/roe69/roeshare">Docker Hub</a> |
+	<a href="https://github.com/roe69/roeshare/issues/new">Report a problem</a></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-hosted screenshot and image host with Discord embeds | RoeShare</title>
+<meta name="description" content="Use RoeShare as your own screenshot and image host: upload with one HTTP request from a script or screenshot tool, get a direct link, and have images, GIFs and MP4s embed in Discord. Free and open source.">
+<link rel="canonical" href="https://roe69.github.io/roeshare/screenshot-host/">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RoeShare">
+<meta property="og:title" content="Self-hosted screenshot and image host with Discord embeds">
+<meta property="og:description" content="Upload with one request from a script or screenshot tool, get a direct link, and have images, GIFs and MP4s embed in Discord.">
+<meta property="og:url" content="https://roe69.github.io/roeshare/screenshot-host/">
+<meta property="og:image" content="https://roe69.github.io/roeshare/upload-page.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I host my own screenshots?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Run RoeShare on your server, create an API key in its admin panel, and point your screenshot tool or a script at the upload address. Each upload is one HTTP request and returns a direct link to the picture." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do self-hosted image links embed in Discord?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. RoeShare returns a direct link ending in the file extension, such as .png, .gif or .mp4, and Discord shows the picture or plays the video in the chat." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which file types get a direct link?",
+      "acceptedAnswer": { "@type": "Answer", "text": "PNG, JPEG, GIF, WebP and AVIF images and MP4 video. Other files get a normal share page link." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+	<div class="wrap">
+		<a class="brand" href="../"><img src="../icon.svg" alt="" width="30" height="30">RoeShare</a>
+		<nav>
+			<a href="../wetransfer-alternative/">WeTransfer alternative</a>
+			<a href="../pingvin-share-alternative/">Pingvin Share alternative</a>
+			<a href="../encrypted-file-sharing/">Encrypted sharing</a>
+			<a href="./" aria-current="page">Screenshot host</a>
+			<a href="https://github.com/roe69/roeshare">GitHub</a>
+		</nav>
+	</div>
+</header>
+
+<main class="wrap">
+	<h1>Your own screenshot and image host</h1>
+	<p class="lead">RoeShare takes an upload in one HTTP request and gives back a direct link.
+	Point a screenshot tool or a script at it and your screenshots, GIFs and clips live on your
+	own server, and still embed in Discord.</p>
+
+	<div class="downloads">
+		<a class="btn primary" href="../#install">Install with Docker<small>One container</small></a>
+		<a class="btn" href="https://github.com/roe69/roeshare">Source on GitHub<small>MIT license</small></a>
+	</div>
+
+	<h2>Upload with one request</h2>
+	<p>Create an API key in the admin panel, then send the file as the request body:</p>
+<pre><code>curl -X POST "https://share.example.com/api/v1/upload?mime=image/png" \
+  -H "Authorization: Bearer rsk_xxx_yyy" \
+  -H "X-Filename: screenshot.png" \
+  --data-binary @screenshot.png</code></pre>
+	<p>The answer is JSON with the link in <code>url</code>:</p>
+<pre><code>{ "id": "aB3xK9", "url": "https://share.example.com/aB3xK9.png", ... }</code></pre>
+	<p>Any tool that can send a file with custom headers and read a JSON field can upload this
+	way. Pass the file type in <code>mime</code> so the picture gets a direct link. Options such
+	as <code>title</code>, <code>expiresIn</code> and <code>oneTime</code> go in the address as
+	well. The full API is in
+	<a href="https://github.com/roe69/roeshare/blob/main/CONTRACT.md">CONTRACT.md</a>, and the
+	admin panel has an API page with copy-ready examples.</p>
+
+	<h2>Direct links that embed in Discord</h2>
+	<p>For a picture or an MP4, the returned link ends in the file extension
+	(<code>/aB3xK9.png</code>, <code>/aB3xK9.gif</code>, <code>/aB3xK9.mp4</code>) and serves the
+	file itself. Paste it in Discord and the picture shows, the GIF animates and the video plays
+	in the chat.</p>
+	<div class="scroll">
+	<table>
+		<tr><th></th><th></th></tr>
+		<tr><td>File types with a direct link</td><td>PNG, JPEG, GIF, WebP, AVIF, MP4</td></tr>
+		<tr><td>Everything else</td><td>A share page link with preview and download</td></tr>
+		<tr><td>When a link does not embed</td><td>The share is end-to-end encrypted, has a password, is one-time or has a download limit. Those are protected on purpose.</td></tr>
+	</table>
+	</div>
+
+	<h2>API keys with limits</h2>
+	<p>Each tool or person gets their own key. A key can have a size cap, a maximum link lifetime
+	and a share count limit, and you can rotate or revoke it in the admin panel without touching
+	the others. A key holder can list and delete their own uploads in the browser.</p>
+
+	<h2>Works with RoeSnip</h2>
+	<p><a href="https://roe69.github.io/roesnip/">RoeSnip</a>, a free screenshot tool and screen
+	recorder for Windows, Linux and macOS, has RoeShare built in as a share provider. Enter your
+	server address and API key in its Settings, then press <kbd>Ctrl</kbd>+<kbd>U</kbd> on a
+	screenshot or recording to upload it and get the link.</p>
+
+	<h2>Questions</h2>
+	<h3>Are uploads from the API encrypted?</h3>
+	<p>They are encrypted on the server's disk by default. They are not end-to-end encrypted,
+	because a direct link has to serve the picture itself. For private files use the upload page,
+	where <a href="../encrypted-file-sharing/">end-to-end encryption</a> is the default.</p>
+	<h3>Do the links expire?</h3>
+	<p>That is up to you. Set <code>expiresIn</code> in seconds per upload, <code>0</code> for
+	never, or leave it out to use the server default of 7 days.</p>
+	<h3>Can other people upload to my server?</h3>
+	<p>Only with an API key you gave them or the upload password, if you set one.</p>
+</main>
+
+<footer class="site">
+	<div class="wrap">RoeShare is free and open source (MIT).
+	<a href="https://github.com/roe69/roeshare">Source on GitHub</a> |
+	<a href="https://hub.docker.com/r/roe69/roeshare">Docker Hub</a> |
+	<a href="https://github.com/roe69/roeshare/issues/new">Report a problem</a></div>
+</footer>
+</body>
+</html>

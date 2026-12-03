@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-hosted WeTransfer alternative: free and open source | RoeShare</title>
+<meta name="description" content="Send large files from your own server instead of WeTransfer. RoeShare is a free, open source, self-hosted alternative with end-to-end encryption, your own size limits, passwords and expiring links.">
+<link rel="canonical" href="https://roe69.github.io/roeshare/wetransfer-alternative/">
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RoeShare">
+<meta property="og:title" content="Self-hosted WeTransfer alternative: free and open source">
+<meta property="og:description" content="Send large files from your own server, with end-to-end encryption, your own size limits, passwords and expiring links.">
+<meta property="og:url" content="https://roe69.github.io/roeshare/wetransfer-alternative/">
+<meta property="og:image" content="https://roe69.github.io/roeshare/upload-page.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a self-hosted alternative to WeTransfer?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. RoeShare is a free, open source file sharing server you run on your own machine or VPS. You drag files in and get a link to send, the same as a hosted transfer service, but the files stay on your server and the limits are yours to set." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a file size limit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only the one you set. The defaults are 5 GiB per file and 10 GiB per share, and both are settings you can raise as far as your disk allows." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the people I send files to need an account?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. They open the link in a browser and download, or preview images, video, audio and PDFs on the page." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+	<div class="wrap">
+		<a class="brand" href="../"><img src="../icon.svg" alt="" width="30" height="30">RoeShare</a>
+		<nav>
+			<a href="./" aria-current="page">WeTransfer alternative</a>
+			<a href="../pingvin-share-alternative/">Pingvin Share alternative</a>
+			<a href="../encrypted-file-sharing/">Encrypted sharing</a>
+			<a href="../screenshot-host/">Screenshot host</a>
+			<a href="https://github.com/roe69/roeshare">GitHub</a>
+		</nav>
+	</div>
+</header>
+
+<main class="wrap">
+	<h1>A self-hosted WeTransfer alternative</h1>
+	<p class="lead">RoeShare does what a file transfer service does, on a server you own. Drag
+	files in, get a link, send it. No plan to pay for, no third party holding your files, and
+	end-to-end encryption by default.</p>
+
+	<div class="downloads">
+		<a class="btn primary" href="../#install">Install with Docker<small>One container</small></a>
+		<a class="btn" href="https://github.com/roe69/roeshare">Source on GitHub<small>MIT license</small></a>
+	</div>
+
+	<img class="shot" src="../upload-page.png" width="1094" height="850" alt="RoeShare upload page with a drop zone and options for expiry, download limit, encryption and password">
+
+	<h2>Why people move off hosted transfer services</h2>
+	<ul>
+		<li><strong>Limits.</strong> Free plans cap the size of a transfer and how long the link
+		lives, and the caps change over time.</li>
+		<li><strong>Privacy.</strong> Your files sit on someone else's servers under their terms of
+		service.</li>
+		<li><strong>Cost.</strong> Larger transfers, passwords and longer expiry are usually paid
+		features.</li>
+	</ul>
+	<p>If you already run a home server, a NAS or a small VPS, you can do the same job yourself.</p>
+
+	<h2>What you get with RoeShare</h2>
+	<div class="scroll">
+	<table>
+		<tr><th></th><th>RoeShare on your server</th></tr>
+		<tr><td>File size</td><td>Your setting. 5 GiB per file and 10 GiB per share by default.</td></tr>
+		<tr><td>Link expiry</td><td>Your choice per share, including never. 7 days by default.</td></tr>
+		<tr><td>Password on a link</td><td>Yes</td></tr>
+		<tr><td>Download limit and one-time links</td><td>Yes</td></tr>
+		<tr><td>End-to-end encryption</td><td>Yes, on by default</td></tr>
+		<tr><td>Resume a broken upload</td><td>Yes</td></tr>
+		<tr><td>Preview before downloading</td><td>Images, video, audio, PDFs and text</td></tr>
+		<tr><td>Account needed to download</td><td>No</td></tr>
+		<tr><td>Your own name and colours</td><td>Yes</td></tr>
+		<tr><td>Price</td><td>Free. You pay only for the server you run it on.</td></tr>
+	</table>
+	</div>
+
+	<h2>How sending a file works</h2>
+	<ol>
+		<li>Open your RoeShare address and drag in files or a whole folder.</li>
+		<li>Optionally set a title, an expiry, a download limit or a password.</li>
+		<li>Press Upload. You get a link and a QR code.</li>
+		<li>Send the link. The other person opens it and downloads, with no account.</li>
+	</ol>
+
+	<h2>What you need</h2>
+	<p>A machine that runs Docker and enough disk for the files you send: a home server, a NAS, a
+	Raspberry Pi or a small VPS. To share with people outside your network you also need a public
+	address with HTTPS, usually a domain behind a reverse proxy or a tunnel.
+	<a href="../#install">The install takes one compose file</a>.</p>
+
+	<h2>What it does not do</h2>
+	<p>RoeShare gives you a link to send yourself. It does not email the link for you.</p>
+
+	<h2>Questions</h2>
+	<h3>Do the people I send files to need an account?</h3>
+	<p>No. They open the link in a browser.</p>
+	<h3>Can I stop strangers uploading to my server?</h3>
+	<p>Yes. Set an upload password and only people who have it can create shares.</p>
+	<h3>What happens when a share expires?</h3>
+	<p>The link stops working at once and the files are deleted from disk automatically.</p>
+</main>
+
+<footer class="site">
+	<div class="wrap">RoeShare is free and open source (MIT). WeTransfer is a product of its own
+	makers and is not connected to RoeShare.
+	<a href="https://github.com/roe69/roeshare">Source on GitHub</a> |
+	<a href="https://hub.docker.com/r/roe69/roeshare">Docker Hub</a> |
+	<a href="https://github.com/roe69/roeshare/issues/new">Report a problem</a></div>
+</footer>
+</body>
+</html>
