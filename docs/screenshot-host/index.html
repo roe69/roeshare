@@ -7,7 +7,7 @@
 <meta name="description" content="Use RoeShare as your own screenshot and image host: upload with one HTTP request from a script or screenshot tool, get a direct link, and have images, GIFs and MP4s embed in Discord. Free and open source.">
 <link rel="canonical" href="https://roe69.github.io/roeshare/screenshot-host/">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=2">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RoeShare">
 <meta property="og:title" content="Self-hosted screenshot and image host with Discord embeds">
@@ -59,19 +59,22 @@
 	Point a screenshot tool or a script at it and your screenshots, GIFs and clips live on your
 	own server, and still embed in Discord.</p>
 
+	<div class="install">
+		<div class="dl-cmd" data-copy><code>docker run -d --name roeshare -p 3300:3300 -v roeshare-data:/data -e ADMIN_PASSWORD=change-this-password -e SECRET=$(openssl rand -hex 32) roe69/roeshare:latest</code></div>
+		<p class="note">Change the password, paste the command on a computer with Docker, then open <code>http://localhost:3300</code>. One container, amd64 and arm64. <a href="../#install">Docker Compose and settings</a>.</p>
+	</div>
 	<div class="downloads">
-		<a class="btn primary" href="../#install">Install with Docker<small>One container</small></a>
-		<a class="btn" href="https://github.com/roe69/roeshare">Source on GitHub<small>MIT license</small></a>
+		<a class="btn primary" href="https://github.com/roe69/roeshare">Source on GitHub<small>MIT license</small></a>
 	</div>
 
 	<h2>Upload with one request</h2>
 	<p>Create an API key in the admin panel, then send the file as the request body:</p>
-<pre><code>curl -X POST "https://share.example.com/api/v1/upload?mime=image/png" \
+<pre data-copy><code>curl -X POST "https://share.example.com/api/v1/upload?mime=image/png" \
   -H "Authorization: Bearer rsk_xxx_yyy" \
   -H "X-Filename: screenshot.png" \
   --data-binary @screenshot.png</code></pre>
 	<p>The answer is JSON with the link in <code>url</code>:</p>
-<pre><code>{ "id": "aB3xK9", "url": "https://share.example.com/aB3xK9.png", ... }</code></pre>
+<pre data-copy><code>{ "id": "aB3xK9", "url": "https://share.example.com/aB3xK9.png", ... }</code></pre>
 	<p>Any tool that can send a file with custom headers and read a JSON field can upload this
 	way. Pass the file type in <code>mime</code> so the picture gets a direct link. Options such
 	as <code>title</code>, <code>expiresIn</code> and <code>oneTime</code> go in the address as
@@ -122,5 +125,6 @@
 	<a href="https://hub.docker.com/r/roe69/roeshare">Docker Hub</a> |
 	<a href="https://github.com/roe69/roeshare/issues/new">Report a problem</a></div>
 </footer>
+<script src="../copy.js?v=2" defer></script>
 </body>
 </html>

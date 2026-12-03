@@ -7,7 +7,7 @@
 <meta name="description" content="How RoeShare's end-to-end encrypted file sharing works: files are encrypted in the browser with AES-256-GCM, the key stays in the link, and the self-hosted server stores only data it cannot read.">
 <link rel="canonical" href="https://roe69.github.io/roeshare/encrypted-file-sharing/">
 <link rel="icon" type="image/svg+xml" href="../icon.svg">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=2">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RoeShare">
 <meta property="og:title" content="End-to-end encrypted file sharing you host yourself">
@@ -59,9 +59,12 @@
 	encrypted in your browser before they leave your computer, and the server you run stores only
 	data it cannot read.</p>
 
+	<div class="install">
+		<div class="dl-cmd" data-copy><code>docker run -d --name roeshare -p 3300:3300 -v roeshare-data:/data -e ADMIN_PASSWORD=change-this-password -e SECRET=$(openssl rand -hex 32) roe69/roeshare:latest</code></div>
+		<p class="note">Change the password, paste the command on a computer with Docker, then open <code>http://localhost:3300</code>. One container, amd64 and arm64. <a href="../#install">Docker Compose and settings</a>.</p>
+	</div>
 	<div class="downloads">
-		<a class="btn primary" href="../#install">Install with Docker<small>One container</small></a>
-		<a class="btn" href="https://github.com/roe69/roeshare">Source on GitHub<small>MIT license</small></a>
+		<a class="btn primary" href="https://github.com/roe69/roeshare">Source on GitHub<small>MIT license</small></a>
 	</div>
 
 	<img class="shot" src="../share-link.png" width="1800" height="1125" alt="RoeShare after an end-to-end encrypted upload: the share link that carries the decryption key, with a QR code">
@@ -132,5 +135,6 @@
 	<a href="https://hub.docker.com/r/roe69/roeshare">Docker Hub</a> |
 	<a href="https://github.com/roe69/roeshare/issues/new">Report a problem</a></div>
 </footer>
+<script src="../copy.js?v=2" defer></script>
 </body>
 </html>

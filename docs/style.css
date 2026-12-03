@@ -63,6 +63,17 @@ pre code { background: none; border: 0; padding: 0; font-size: 14px; line-height
 .btn:hover { border-color: var(--accent); }
 .note { font-size: 15px; color: var(--muted); }
 
+/* Install command box and the Copy buttons copy.js adds to [data-copy] blocks. */
+.install { margin: 26px 0 0; }
+.install + .downloads { margin-top: 14px; }
+.install .note { margin: 8px 0 0; }
+.dl-icon { width: 16px; height: 16px; flex: none; }
+.dl-cmd { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 8px 8px 8px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.dl-cmd code { flex: 1; min-width: 0; padding: 0; border: 0; background: none; white-space: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.dl-copy { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 106px; padding: 8px 14px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; }
+pre[data-copy] { position: relative; }
+pre[data-copy] .dl-copy { position: absolute; top: 8px; right: 8px; }
+
 .shot { display: block; width: 100%; height: auto; margin: 34px 0 6px; border: 1px solid var(--line); border-radius: 10px; }
 
 table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 16px; }
