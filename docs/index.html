@@ -13,7 +13,7 @@
 <meta property="og:title" content="RoeShare: self-hosted file sharing with end-to-end encryption">
 <meta property="og:description" content="Drag files in, get a link. End-to-end encryption, resumable uploads, passwords, expiry and one-time links, in one small Docker container.">
 <meta property="og:url" content="https://roe69.github.io/roeshare/">
-<meta property="og:image" content="https://roe69.github.io/roeshare/upload-page.png">
+<meta property="og:image" content="https://roe69.github.io/roeshare/screenshot.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -26,7 +26,7 @@
   "operatingSystem": "Linux, Docker",
   "url": "https://roe69.github.io/roeshare/",
   "downloadUrl": "https://hub.docker.com/r/roe69/roeshare",
-  "image": "https://roe69.github.io/roeshare/upload-page.png",
+  "image": "https://roe69.github.io/roeshare/screenshot.png",
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -88,7 +88,7 @@
 		<a class="btn" href="https://hub.docker.com/r/roe69/roeshare">Docker Hub<small>roe69/roeshare</small></a>
 	</div>
 
-	<img class="shot" src="upload-page.png" width="1094" height="850" alt="RoeShare upload page: a drop zone for files and share options for title, custom link, expiry, download limit, end-to-end encryption and password">
+	<img class="shot" src="screenshot.png" width="1800" height="1125" alt="RoeShare upload page: a drop zone, three files ready to upload and share options for title, custom link, expiry, download limit and end-to-end encryption">
 
 	<h2>What it does</h2>
 	<div class="cards">
@@ -99,6 +99,11 @@
 		<div class="card"><h3>Paste to share</h3><p>Paste text on the upload page to share it as a note with the same options as a file.</p></div>
 		<div class="card"><h3>Admin panel and API</h3><p>Manage shares, see usage, create API keys with limits, and protect the admin login with a TOTP code.</p></div>
 	</div>
+
+	<h2>What the other person sees</h2>
+	<p>They open the link in a browser, with no account and nothing to install. Pictures, video,
+	audio, PDFs and text can be previewed on the page before downloading.</p>
+	<img class="shot" src="share-page.png" width="1800" height="1125" alt="RoeShare share page: an end-to-end encrypted share named Trip photos with a picture previewed on the page and a Download button">
 
 	<h2 id="install">Install with Docker</h2>
 	<p>Create a <code>docker-compose.yml</code>:</p>
