@@ -7,6 +7,10 @@
 # GHSA-663w-cv8g-jj2p, GHSA-26q8-h657-pf84). Bump both together when upgrading.
 FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b
 
+# The pinned base freezes its Alpine packages at the day it was built (busybox,
+# zlib, OpenSSL, apk-tools): take the security fixes Alpine has shipped since.
+RUN apk upgrade --no-cache
+
 WORKDIR /app
 ENV NODE_ENV=production \
 	HOST=0.0.0.0 \
